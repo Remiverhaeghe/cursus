@@ -2,6 +2,9 @@
 
 ## Non publié
 
+### Lot 9 : vérifications web
+- Workflow « Qualité web » : sur la démo et pour chaque profil (école, tuteur, apprenti, visiteur), toutes les pages atteignables sont visitées ; échec sur un lien cassé, un défilement horizontal à 360 px ou un défaut d'accessibilité sérieux (axe-core)
+
 ### Comptes et sécurité
 - spomky-labs/otphp passé en 11.5.2 : corrige l'avis GHSA-69fx-fc4h-wm83 (calcul quadratique sur une URI de provisionnement piégée) qui bloquait `composer audit` en CI
 - colinodell/json5 passé en 3.1.1 (utilisé par Infection) : corrige l'avis GHSA-3xg7-cw94-2qmp, même blocage de `composer audit`

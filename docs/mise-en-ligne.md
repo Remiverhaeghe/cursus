@@ -24,14 +24,15 @@ Liste du skill `mise-en-ligne-web-remi`. `[x]` fait, `[ ]` reste à faire, `[-]`
 - [x] Attribut `lang`, champs reliés à leur `label`, focus visible
 - [x] Contrastes vérifiés (4,5:1 au moins pour le texte ; orange et vert foncés le 2026-11-15)
 - [x] Tableaux qui défilent sur petit écran
-- [ ] Test réel à 360 px de large et au clavier seul
+- [x] Pas de défilement horizontal à 360 px de large, vérifié en CI sur toutes les pages de chaque profil (workflow « Qualité web »)
+- [ ] Test réel au clavier seul
 - [x] Pages 403, 404 et 500 personnalisées
 - [x] Feuille de style d'impression, animations coupées si demandé
 
 ## Performance
 
 - [-] Images : aucune image lourde (QR code et courbes en SVG)
-- [ ] Rapport Lighthouse sur la version en ligne
+- [ ] Rapport Lighthouse sur la version en ligne (l'accessibilité est déjà vérifiée en CI par axe-core)
 
 ## Formulaires
 
@@ -55,5 +56,5 @@ Liste du skill `mise-en-ligne-web-remi`. `[x]` fait, `[ ]` reste à faire, `[-]`
 
 ## Liens et contenu
 
-- [ ] Liens cassés vérifiés en CI
+- [x] Liens cassés vérifiés en CI : toutes les pages atteignables, pour chaque profil et sans compte
 - [-] Appel à l'action : application derrière connexion
