@@ -38,6 +38,8 @@ async function session(email) {
     viewport: { width: 360, height: 740 },
     ignoreHTTPSErrors: true,
     locale: 'fr-FR',
+    // La CSP de l'application refuse les scripts sans nonce : axe est injecté par le test seulement.
+    bypassCSP: true,
   });
   const page = await context.newPage();
   if (email === null) {
