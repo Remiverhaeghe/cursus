@@ -4,6 +4,7 @@
 
 ### Lot 9 : vérifications web
 - Workflow « Qualité web » : sur la démo et pour chaque profil (école, tuteur, apprenti, visiteur), toutes les pages atteignables sont visitées ; échec sur un lien cassé, un défilement horizontal à 360 px ou un défaut d'accessibilité sérieux (axe-core)
+- Défauts trouvés et corrigés : menu de l'école qui débordait de 20 px sur téléphone (il passe à la ligne), secret de double authentification qui élargissait la page, tableaux défilants inaccessibles au clavier (ils reçoivent le focus quand ils défilent)
 
 ### Comptes et sécurité
 - spomky-labs/otphp passé en 11.5.2 : corrige l'avis GHSA-69fx-fc4h-wm83 (calcul quadratique sur une URI de provisionnement piégée) qui bloquait `composer audit` en CI

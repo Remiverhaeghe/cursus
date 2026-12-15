@@ -93,8 +93,14 @@ h2 {
 
 .menu {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
     flex: 1;
+}
+
+/* Un secret ou un identifiant long se coupe plutôt que d'élargir la page */
+code {
+    overflow-wrap: anywhere;
 }
 
 .menu a {

@@ -116,6 +116,10 @@ async function crawl(email, starts) {
       problems.push(`${who} ${path} : réponse ${response?.status() ?? 'aucune'}`);
       continue;
     }
+    // Un fichier texte (security.txt, robots.txt) n'est pas une page : ni mise en page ni axe
+    if (!(response.headers()['content-type'] ?? '').includes('text/html')) {
+      continue;
+    }
     await checkPage(page, who, path);
     const hrefs = await page.$$eval('a[href]', (links) => links.map((link) => link.getAttribute('href')));
     for (const href of hrefs) {
