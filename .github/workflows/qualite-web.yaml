@@ -1,0 +1,65 @@
+---
+name: Qualité web
+
+# Sur la démo (données fictives) et pour chaque profil : liens cassés, affichage à 360 px sans
+# défilement horizontal, accessibilité (axe-core, défauts sérieux ou critiques).
+on:
+  workflow_dispatch: ~
+  pull_request:
+    paths:
+      - "assets/**"
+      - "templates/**"
+      - "src/Controller/**"
+      - "config/routes/**"
+      - "tools/web/**"
+      - ".github/workflows/qualite-web.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualite-web-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Liens, 360 px et accessibilité
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      - name: Build Docker images
+        uses: docker/bake-action@v7
+        with:
+          pull: true
+          load: true
+          source: .
+          files: |
+            compose.yaml
+            compose.override.yaml
+          set: |
+            *.cache-from=type=gha,scope=${{github.ref}}
+            *.cache-from=type=gha,scope=refs/heads/main
+      - name: Start services
+        run: docker compose up --wait --no-build
+      - name: Prepare the demo data
+        run: |
+          docker compose exec -T php bin/console doctrine:migrations:migrate --no-interaction
+          docker compose exec -T php bin/console doctrine:fixtures:load --no-interaction
+      - name: Install the browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/web"
+          cd "$RUNNER_TEMP/web"
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 axe-core@4
+          npx playwright install --with-deps chromium
+      - name: Check the pages
+        run: |
+          cp tools/web/verifier.mjs "$RUNNER_TEMP/web/verifier.mjs"
+          cd "$RUNNER_TEMP/web"
+          node verifier.mjs
