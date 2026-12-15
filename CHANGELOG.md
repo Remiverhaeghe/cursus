@@ -3,6 +3,7 @@
 ## Non publié
 
 ### Comptes et sécurité
+- spomky-labs/otphp passé en 11.5.2 : corrige l'avis GHSA-69fx-fc4h-wm83 (calcul quadratique sur une URI de provisionnement piégée) qui bloquait `composer audit` en CI
 - Secret TOTP chiffré en base avec libsodium ; la clé vient de `APP_ENCRYPTION_KEY` (64 caractères hexadécimaux, `openssl rand -hex 32`), le `.env` suivi n'en porte qu'une valeur de développement. Un secret enregistré avant le chiffrement reste lisible
 - Huit codes de secours à usage unique, créés à l'activation de la double authentification et régénérables depuis « Mon compte » ; seules leurs empreintes sont gardées, ils s'affichent une seule fois et se saisissent dans le champ du code TOTP
 - Commande `app:user:create` : crée un compte école, tuteur ou apprenti, avec un mot de passe provisoire affiché une seule fois
